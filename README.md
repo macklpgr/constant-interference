@@ -12,6 +12,8 @@ The result concerns high-power asymptotics. The variational formula supplies no 
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
+The [Lean formalization](lean/README.md) proves the encoding and finite entropy comparison for real algebraic coefficients. It gives conditional reductions for arbitrary real coefficients. The general channel theorem and its limiting arguments remain written proofs. This supplement follows the initial release.
+
 ## Provenance
 
 OpenAI Codex developed the arguments and wrote this preprint under Mack Grenfell’s direction. Gemini Neon reviewed an earlier draft. The manuscript has received AI checks. No human mathematical verification or peer review is claimed. Corrections and references to prior work are welcome in [Issues](https://github.com/macklpgr/constant-interference/issues).
