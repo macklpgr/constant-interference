@@ -16,7 +16,11 @@ The result concerns high-power asymptotics. The variational formula supplies no 
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
-The [Lean formalization](lean/README.md) proves the fibre counts and finite entropy comparison for real algebraic coefficients. Its encoding theorem states a count of compatible bins. The diameter bound is explicit in the proof of Lemma 2 here. For arbitrary real coefficients the formalization gives conditional reductions. The general channel theorem and its limiting arguments remain written proofs. This supplement follows the initial release.
+The [earlier Lean formalization](lean/README.md) proves the fibre counts and finite entropy comparison for real algebraic coefficients. Its encoding theorem states a count of compatible bins. The diameter bound is explicit in the proof of Lemma 2 here. For arbitrary real coefficients those files give conditional reductions. The general channel theorem and its limiting arguments remain written proofs. This supplement follows the initial release.
+
+## Additional Lean checks
+
+Lean now proves Lemma 2 for arbitrary real coefficients. One finite-range Borel encoder serves every row, with the fibre count and uniform bound on the diameter of compatible bins. The finite-law entropy comparison includes removal of the integer quotients under an average power constraint. Gaussian noise, coding and the limiting channel theorem remain outside Lean. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
 
 ## Provenance
 
