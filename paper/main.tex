@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true]{hyperref}
+\definecolor{coal}{HTML}{000000}
+\definecolor{blue}{HTML}{242424}
+\hypersetup{pdfauthor={Mack Grenfell},pdftitle={Degrees of freedom for every constant real Gaussian interference channel},linkcolor=blue,citecolor=blue,urlcolor=blue}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\itshape Degrees of freedom for every real interference channel}
+\fancyhead[R]{\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calH}{\mathcal H}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\operatorname{dim}_{\mathrm I}}
+\newcommand{\dof}{\operatorname{DoF}}
+\newcommand{\bH}{\mathsf H}
+\newcommand{\mat}{\mathsf A}
+\newcommand{\capr}{\mathcal C}
+\begin{document}
+\color{coal}\thispagestyle{first}
+\noindent{\fontsize{23}{27}\selectfont\bfseries Degrees of freedom for every constant\\[3pt] real Gaussian interference channel\par}
+\vspace{10pt}
+\noindent Mack Grenfell\hfill{\small 31 December 2026}\par
+\vspace{15pt}
+\noindent How much can independent transmitters send when each receiver hears a fixed linear mixture of the signals? We give a single-letter formula for the high-power degrees-of-freedom region, for every real matrix of channel coefficients. It uses only Shannon entropies of finite random variables. The main step is a uniform conversion of measurements at finite precision into exact linear forms. It works simultaneously for a prescribed finite list of forms, preserving independence between transmitters. Each point is realized in information dimension by one fixed bounded input law.
+
+\section{The formula}
+Let $K$ transmitter--receiver pairs use the memoryless channel
+\[
+                  Y_i=\sum_{j=1}^K A_{ij}X_j+Z_i,
+\]
+with arbitrary fixed real $r_i\times s_j$ matrices $A_{ij}$ and independent standard Gaussian noises in $\R^{r_i}$. Messages are independent and encoders have no feedback or cooperation. Each receiver wants only its own message. Impose average squared norm at most $P$ per use at each transmitter. Use average error. All logarithms are binary. The matrices are known to all terminals. Let $\capr(P)$ be the capacity region and normalize rates by $\frac12\log_2 P$.
+
+Choose independent finite-support random vectors $W_j\in\R^{s_j}$, with arbitrary dependence among the coordinates of each. Put
+\[
+ U_i=\sum_j A_{ij}W_j,\qquad V_i=\sum_{j\ne i}A_{ij}W_j,\qquad
+ D=\max_{i,l} H((U_i)_l).
+\]
+The denominator uses the largest entropy of a \emph{single output coordinate}. The numerator below uses the joint entropy at one receiver.
+\begin{theorem}\label{main}
+The limit of $\capr(P)/(\tfrac12\log_2 P)$ in Hausdorff distance as $P\to\infty$ is
+\[
+ \boxed{\displaystyle
+ \mathcal D=\overline{\bigcup_{W_1,\ldots,W_K:\ D>0}
+                  \prod_{i=1}^K\left[0,\frac{H(U_i)-H(V_i)}{D}\right]}.}
+\]
+Include the origin even if all channel matrices vanish.
+\end{theorem}
+\noindent Each numerator equals $I(W_i;U_i)$. Thus the boxes are nonempty and lie in $\prod_i[0,r_i]$. For a nonzero scalar channel matrix, maximizing the coordinate sum over $\mathcal D$ gives the Shannon entropy formula of Stotz and B\"olcskei \cite[Theorem 3]{SB} without a restriction on the coefficients. For the zero matrix the sum is zero by convention. The information-dimension corollary below gives the equality conjectured by Wu, Shamai and Verd\'u \cite[Section III-A, (32)]{WSV}. The theorem is a variational characterization. It does not supply a finite search bound for the alphabets. Theorem~\ref{half} gives a field membership criterion for the half-degree point in every scalar topology.
+
+\newpage
+\section{The role of the coefficients}
+Wu, Shamai and Verd\'u \cite[Theorems 4 and 9]{WSV} gave information-dimension formulas for scalar sum degrees of freedom and for the supporting inequalities of the scalar region under their respective hypotheses. Stotz and B\"olcskei proved a vector sum formula almost everywhere and for rational matrices \cite[Theorems 3 and 4]{vector}, and gave a scalar Shannon entropy formula \cite{SB}. Their lower bound applies to every scalar channel matrix $A\ne0$. Their converse in \cite[Theorem 3]{SB} applies almost everywhere and also when the off-diagonal entries are algebraic. We prove the converse directly from arbitrary block codes. This also answers the question about the two lower bounds in \cite[Remark 6]{SB}. Section~\ref{selfsimilar} gives the information-dimension version as well.
+
+The obstacle is already present for a single observation $x+\alpha y$. Rounding $x$ and $y$ to integers changes this observation by a bounded amount. But if $\alpha$ is irrational, its exact value on integer pairs reveals both integers. The entropy of the rounded observation may be much smaller. The following lemma uses a different encoding.
+
+\begin{lemma}[Simultaneous encoding]\label{encode}
+Fix finitely many real linear forms $L$ on $\R^p$. For any $\eps>0$, for every sufficiently large integer $n$ there is one finite-valued Borel function $f_n:[0,2^n]\to\R$. Write $f_n(x)$ coordinatewise for a vector. Uniformly for each of the prescribed forms,
+\begin{enumerate}
+\item on any set where $\lfloor L(x)\rfloor$ is fixed, $L(f_n(x))$ has at most $2^{\eps n}$ possible values,
+\item on any set where $L(f_n(x))$ is fixed, $\lfloor L(x)\rfloor$ has at most $C_\eps$ possible values, independently of $n$.
+\end{enumerate}
+\end{lemma}
+
+\noindent In particular for any random vector on this cube,
+\[
+       \big|H(L(f_n(X)))-H(\lfloor L(X)\rfloor)\big|
+                        \le \eps n+\log C_\eps .
+\]
+More importantly the two cardinality estimates multiply over any list of observations and any number of uses. No independence of those observations is required. The same map on the inputs preserves independence between users.
+
+\paragraph{Idea.}
+Write multiplication by the coefficients in a basis of their number field or, in the transcendental case, a finite extension of a rational function field. The dual basis turns these multiplications into the linear combinations we want, apart from boundary coordinates. Round modulo a fixed integer in this enlarged space. A randomly chosen dilation separates any sufficiently distant pair with fixed positive probability. Independent repetitions separate all distant pairs. The number of repetitions grows with $n$. The field basis, boundary thickness and modulus can be chosen before $n$ is known.
+
+\newpage
+\section{Proof of the encoding lemma}
+Let $E$ be the field generated over $\Q$ by the coefficients. Choose a transcendence basis $z=(z_1,\ldots,z_d)$ and a basis $e_1,\ldots,e_h$ of $E$ over $\Q(z)$. This extension is finite and separable, so the trace pairing has a dual basis $e_j^*$ with $\operatorname{Tr}(e_i e_j^*)=\delta_{ij}$. For every coefficient $c$ write
+\[
+       qc e_i=\sum_j a_{ij}^{c}(z)e_j,\qquad
+       qc e_j^*=\sum_i a_{ij}^{c}(z)e_i^* . \tag{1}
+\]
+The second equality follows by pairing against each $e_i$. Here $q=q(z)$ is one nonzero polynomial clearing all denominators, with $q,a_{ij}^{c}\in\Z[z]$. Use multi-index notation $z^k=\prod z_i^{k_i}$, and take $l$ so that all monomials above have exponents in $[0,l]^d$. In the algebraic case $d=0$ use one empty multi-index throughout.
+
+Choose $m>l$, and then an integer modulus $M\ge2$. For $u\in[0,2^n]$ and $\theta$ uniform on $[0,1]$ define
+\[
+ C_\theta(u)=\sum_{j=1}^h\sum_{k\in\{0,\ldots,m-1\}^d}
+         e_j^* z^{-k}\,[\lfloor\theta e_j z^k u\rfloor]_M ,
+\]
+where residues are in $\{0,\ldots,M-1\}$. Fix $L(x)=\sum_p c_p x_p$ and write $w=L(x)$. Expand $qL(C_\theta(x))$ using (1). It has integer coordinates of magnitude $O(M)$ in the family
+\[
+       e_i^*z^{-k},\qquad 1\le i\le h,\quad -l\le k_j\le m-1.
+\]
+This family is linearly independent over $\Q$, by the field basis property and algebraic independence after clearing negative powers. The number of coordinates is $R_+=h(m+l)^d$. In $R_-=h(m-l)^d$ interior coordinates, those with $0\le k_j<m-l$, we have a more precise identity.
+
+Write $a_{ij}^{c}=\sum_b a_{ijb}^{c} z^b$. The interior coordinate indexed by $i,k$ is
+\[
+  \sum_{p,j,b}a_{ijb}^{c_p}[\lfloor\theta e_j z^{k+b}x_p\rfloor]_M
+    \equiv \theta qe_i z^k w+O(1) \pmod M . \tag{2}
+\]
+The congruence means the distance to a multiple of $M$ after subtraction is bounded. The index $k+b$ is always present. Before rounding the identity is exactly (1), and the error is bounded by the sum of absolute integer coefficients. All constants hereafter may depend on the forms, bases and $m$, but are independent of $M,n$.
+
+\newpage
+\paragraph{Counting inside a bin.}
+For fixed $\lfloor w\rfloor$ and $\theta$, each interior coordinate has boundedly many possible integer values by (2), including a bounded number of wraps because its absolute value is $O(M)$. Each boundary coordinate has $O(M)$ choices. Thus $L(C_\theta(x))$ takes at most $2^b$ values in the bin, with
+\[
+                      b=(R_+-R_-)\log M+O(1). \tag{3}
+\]
+
+\paragraph{Separating different bins.}
+If two coded outputs coincide for the same form, all coordinates above agree. Put $a=\lfloor w\rfloor-\lfloor w'\rfloor$ for the integer bin difference. By (2) and $|\theta|\le1$, coincidence requires
+\[
+     \operatorname{dist}_\infty\big(\theta a v, M\Z^{R_-}\big)\le C_0,
+        \qquad v=(qe_i z^k)_{i,k\ \mathrm{interior}} . \tag{4}
+\]
+Choose $C_0\ge1$ common to all forms. This constant includes the error from replacing $w-w'$ by $a$. This necessary event depends only on $a$ and $\theta$. The entries of $v$ are rationally independent. For fixed $M>2C_0$ the probability of (4) tends as $|a|\to\infty$ to $(2C_0/M)^{R_-}$. Indeed the continuous line flow of direction $v$ on the torus of side $M$ is equidistributed. Integrating any nonconstant Fourier character gives a vanishing average since its frequency along the line is nonzero. Approximation of the indicator of the box, whose boundary has measure zero, gives the assertion.
+
+For fixed $m$ and $M>2C_0$, choose $L_0(m,M)$ so that for all $|a|\ge L_0$ the probability is at most $2(2C_0/M)^{R_-}=2^{-b'}$, where $b'=R_-\log(M/(2C_0))-1$. Choose $m$ large and then $M$ large so $b'>0$ and $2b/b'<\eps$. This works since $(R_+-R_-)/R_-\to0$. Take $s=\lceil 2n/b'\rceil$ independent dilations. For any fixed integer difference beyond the cutoff the chance that all necessary events hold is at most $2^{-2n}$. Only $O(2^n)$ integer differences are possible. The union bound gives a choice ruling out every such coincidence, with no discretization of the input required.
+
+\paragraph{Returning to one real symbol.}
+Take $f_n(u)=\sum_{\nu=1}^s\beta_\nu C_{\theta_\nu}(u)$ with the same $\beta_\nu$ for every input coordinate. Each coded tuple has finite range. Avoiding finitely many proper hyperplanes ensures that distinct output tuples remain distinct for every listed form. Each exact output then admits at most $2L_0+1$ bins, and each bin admits at most $2^{sb}\le2^{\eps n}$ exact outputs for large $n$. This proves Lemma~\ref{encode}.
+
+The order of the choices matters. The cutoff $L_0$ could be enormous for a given real matrix. Only its independence of $n$ is used. In particular no rate of Diophantine approximation is assumed.
+\newpage
+\section{Converse for arbitrary block codes}
+Let $N$ denote blocklength and $n=\lceil\frac12\log P\rceil$. Use superscript $N$ for sequences. For any code let $S_i^N$ and $T_i^N$ denote the total and interfering noiseless signals at receiver $i$ respectively. If each receiver has message-averaged error at most $p_e$, Fano's inequality, data processing and independence give
+\[
+  NR_i(1-p_e)-1\le
+        h(S_i^N+Z_i^N)-h(T_i^N+Z_i^N).
+\]
+Encoders can be taken deterministic. Private independent randomness is also harmless by data processing.
+
+\paragraph{Noise and quantization.}
+For a random vector $S$ of finite second moment in $\R^d$ and an independent standard Gaussian $Z$,
+\[
+                h(S+Z)=H(\lfloor S\rfloor)+O(d). \tag{5}
+\]
+Conditionally on $\lfloor S\rfloor$, the remaining differential entropy is between $h(Z)$ and $O(d)$ by independence and bounded fractional parts. Given the noisy observation, the entropy of the integer vector is $O(d)$ because $\lfloor S\rfloor-\lfloor S+Z\rfloor$ has bounded second moments per coordinate. Here and below one can bound integer entropy by adding an independent uniform fraction and using the Gaussian entropy bound.
+
+\paragraph{Reducing the input range.}
+For every input scalar write $X=2^n Q+R$ with $Q$ integer and $0\le R<2^n$. The entire vector of quotients has entropy $O(N)$, uniformly in the code and power, by $\E\|Q_{\rm all}\|^2=O(N)$ and the integer entropy bound. Given these quotients, knowing the floor of a noiseless linear observation on the remainders determines its original floor up to two choices, and conversely. Thus replacing all inputs by remainders changes each joint floored entropy by $O(N)$.
+
+Apply Lemma~\ref{encode} to the list of all scalar rows of total and interfering signals, at each use of the channel. Let $\widetilde U_i^N,\widetilde V_i^N$ denote their exact outputs on the encoded remainders. The two conditional cardinality bounds give
+\[
+ \begin{split}
+ NR_i(1-p_e)-1
+ &\le H(\widetilde U_i^N)-H(\widetilde V_i^N)
+               +2r_i N\eps n+O_\eps(N),\\
+ \max_{i,l}H((\widetilde U_i^N)_l)&\le N(n+\eps n+O(1)).
+ \end{split} \tag{6}
+\]
+Here the last entropy is for an entire sequence in a single receive coordinate. Its floored counterpart before encoding has at most $O(2^n)$ choices per use because the remainders lie in the cube. The bounds are uniform in $N$ and allow arbitrary dependence across uses.
+
+\newpage
+\paragraph{Compressing time.}
+Combine the $N$ encoded input vectors of each user by a single generic real linear combination, with coefficients common to all users. By the same finite hyperplane argument this is injective on every relevant output sequence, including every single-coordinate sequence. The resulting $W_j$ are independent finite random vectors. Their entropies in Theorem~\ref{main} are precisely those appearing in (6). If $D=0$ all the numerators vanish. Otherwise their ratios to $D$ form a point of $\mathcal D$. Write $z$ for this point, or zero if $D=0$. By (6) and $z_i\le r_i$,
+\[
+ (1-p_e)R_i\le nz_i+3r_i\eps n+O_\eps(1).
+\]
+The constant is uniform in the code and $N$. Take reliable codes at fixed $P$, then let $P\to\infty$. Downward closure bounds the distance of the normalized rates from $\mathcal D$ by $O(\eps)+o(1)$. Let $\eps$ tend to zero. This proves the outer bound.
+
+\section{Achievability from finite alphabets}
+We give a direct argument, useful also for vector receivers. Fix finite input laws as in Theorem~\ref{main}, with $D>0$. Draw $k$ independent copies of the entire experiment. For coefficients $\theta_l\in[0,1]$ to be fixed, send in one use the vectors
+\[
+            X_j=\frac{\sqrt P}{kB}\sum_{l=1}^k\theta_l W_{j,l},
+\]
+where $B\ge1$ bounds the norm of every possible input letter. This satisfies the power constraint pointwise. Choose $k=\lfloor(\tfrac12\log P)/(D+2\delta)\rfloor$ with fixed $\delta>0$.
+
+For each scalar receive coordinate of the total noiseless digit $U_i$, take a typical set of $k$-words of size at most $2^{k(D+\delta)}$ and probability tending to one. Each nonconstant scalar alphabet has a positive minimum gap. For two different words and independent uniform $\theta_l$, the probability that their weighted sums are within $2k^2B/\sqrt P$ is $O(k^2/\sqrt P)$, by conditioning on all coefficients except one where the symbols differ. The constant depends only on the chosen alphabets.
+
+For the actual typical word, union over its competitors costs $O(k^2 2^{-k\delta})$. The probability that any scalar noise exceeds $k$ in magnitude tends to zero. Averaging over the coefficients gives a common deterministic choice for which every receiver recovers its own $U_i^k$ with vanishing average error by nearest typical word in each coordinate. Fano gives $H(U_i^k\mid Y_i)=o(k)$, so
+\[
+ I(X_i;Y_i)=I(W_i^k;Y_i)
+       \ge I(W_i^k;U_i^k)-o(k)=k[H(U_i)-H(V_i)]-o(k).
+\]
+The equality uses that the other transmitters are independent of $W_i^k$ and the encoder is deterministic.
+\newpage
+Independent random codebooks with each receiver treating interference as noise attain all rates below these mutual informations. Indeed averaging over the other codebooks and messages gives the memoryless marginal channel at each receiver. The sum of the average error probabilities tends to zero by ordinary random coding, giving a single choice of codebooks. Zero-rate users can use one randomly drawn word in the same argument. The power bound holds for every word. Division by $\tfrac12\log P$ and then $\delta\downarrow0$ give the desired box. Approximating the compact region $\mathcal D$ by a finite net of such boxes gives the stated Hausdorff limit.
+
+\section{The information-dimension formula}\label{selfsimilar}
+Write $\dd X=\lim_{n\to\infty}H(\lfloor2^nX\rfloor)/n$ when this limit exists. Here each approximation uses a fixed input law. Theorem~\ref{exact} gives exact attainment.
+\begin{corollary}
+The same region is the closure of the boxes
+\[
+          \prod_i[0,\dd U_i-\dd V_i]
+\]
+over independent bounded real vector inputs for which the indicated dimensions exist. It suffices to take self-similar distributions with a common contraction ratio and finite digit laws.
+\end{corollary}
+\begin{proof}
+For bounded inputs, scale all inputs by a common fixed constant to ensure unit power and then by $2^n$. Equation (5) and the preceding random coding argument attain the displayed rates in the limit. Fixed nonzero scaling leaves information dimension unchanged since the two grids have bounded overlap. The formula also permits unbounded independent inputs with $H(\lfloor W_j\rfloor)<\infty$. Dropping the integer parts changes every quantized output entropy by at most $\sum_j H(\lfloor W_j\rfloor)+O(1)$ uniformly in the precision, by conditioning on those parts as in Section 4. This gives the scalar equality conjectured in \cite[Section III-A]{WSV}, including its input convention.
+
+Conversely fix the finite $W_j$ and take $b=\lceil k(D+2\delta)\rceil$. Form bounded random digits $B_j=(kB)^{-1}\sum_{l\le k}\theta_l W_{j,l}$ as before. With independent copies across digit positions let
+\[
+           W'_j=\sum_{m\ge1}2^{-b(m-1)}B_{j,m}.
+\]
+The corresponding outputs $U'_i,V'_i$ are bounded series with the same contraction. For any such series $S$, put $h_m=H(\lfloor2^{mb}S\rfloor)$. Then $h_{m+l}\ge h_m+h_l-O(1)$. Write $Q_j=\lfloor2^{jb}S\rfloor$ and let $T_m$ be the first $m$ digits. Nesting gives
+\[
+ \begin{aligned}
+ h_{m+l}-h_m&\ge H(Q_{m+l}\mid Q_m,T_m)\\
+ &=H(Q_{m+l}\mid T_m)-H(Q_m\mid T_m)\ge h_l-O(1).
+ \end{aligned}
+\]
+Given $T_m$, the coarse bin has bounded range and the fine grid observes an independent copy at precision $lb$ up to translation, costing at most one bit per coordinate. Superadditivity after a constant adjustment gives convergence of $h_m/(mb)$, and grid nesting gives the intervening precisions. Also $h_m$ is at most $m$ times the digit entropy plus a bounded constant.
+
+\newpage
+In particular $\dd V'_i\le kH(V_i)/b$. For $U'_i$ we can choose the coefficients so that
+\[
+                     \dd U'_i\ge [kH(U_i)-o(k)]/b .
+\]
+Indeed, given the first $j-1$ underlying total words and the bin at precision $mb$ with $m\ge j$, subtract their contribution and rescale by $2^{b(j-1)}$. The remaining uncertainty in the current weighted digit is at most $C 2^{-b}$ per coordinate, including the entire later tail. The constant depends on the matrices and the bounded alphabets but is independent of $j,m,k$. The same typical-set separation proof as before gives coefficients making the probability of an ambiguous or atypical current word $o(1)$, simultaneously for the finitely many receivers. This probability bound is uniform in the digit index because the word laws are identical and separation handles every error of the stated size.
+
+Fano applied successively with the true preceding words revealed bounds the conditional entropy of all $m$ words given that bin by $m\,o(k)$. Subtract from $mkH(U_i)$ and let $m\to\infty$. Now let $k\to\infty$ followed by $\delta\downarrow0$. The boxes from finite inputs are thereby approximated from below, completing the proof.
+\end{proof}
+
+\section{A consequence for changing the coefficients}
+If two families of real coefficients are related by a field isomorphism of their generated fields taking corresponding entries to one another, they have identical regions. To see this, take any finite input experiment and span its finitely many scalar values over the coefficient field. Write the values in a basis and transport the coefficients by the isomorphism. Realize the new basis by the same number of real scalars linearly independent over the new countable field. This preserves exactly the equality pattern of every observed sum, hence every entropy in Theorem~\ref{main}. Apply the inverse isomorphism for the converse. Thus the polynomial relations over the rationals among the channel entries determine the region, even for different real embeddings.
+
+
+\newpage
+\section{Exact attainment with a fixed input law}
+
+\begin{theorem}\label{exact}
+Every point of $\mathcal D$ equals $(\dd U_i-\dd V_i)_{i=1}^K$ for a single choice of independent inputs supported on their unit balls, with all indicated dimensions existing. Conversely each such vector belongs to $\mathcal D$.
+\end{theorem}
+\noindent The inputs can depend on the point. They need not be self-similar. We first remove the downward boxes, then realize limits at every precision.
+
+\paragraph{Filling a box.}
+Fix a finite experiment with $D>0$ and a point $x$ of its box. For $S\subseteq\{1,\ldots,K\}$ silence all users outside $S$ by replacing their inputs with zero. Let $c_i(S)$ be the resulting entropy increment at receiver $i$ divided by the \emph{original} $D$. This is zero for $i\notin S$ and at least $x_i$ for $i\in S$, since adding back independent interference degrades the observation. Every scalar total or interference entropy remains at most $D$ by independence.
+
+For $p$ in the unit cube let $F(p)$ average $c(S)$ with weights
+$\prod_{j\in S}p_j\prod_{j\notin S}(1-p_j)$. There is a $p$ with $F(p)=x$. Indeed, apply Brouwer's theorem to $p\mapsto p+x-F(p)$ clipped coordinatewise to the cube. At a fixed point each interior coordinate gives equality. At $p_i=0$ the fixed point condition gives $x_i\le F_i(p)=0$. At $p_i=1$ it gives $x_i\ge F_i(p)\ge x_i$.
+
+Approximate these weights by rationals with denominator $q$. Take $q$ independent experiments in the indicated multiplicities, with a deterministic schedule common to all users. A generic linear combination as in Section 4 preserves every output word entropy, including the scalar ones. The inputs remain independent. With normalizer $a=qD$, each scalar entropy is at most $a$ and the normalized increments approximate $x$ arbitrarily well.
+
+\paragraph{Passing to a sequence.}
+Approximate any point of $\mathcal D$ this way, handling the origin by constant inputs. For each vector map $L$ giving a total or an interference observation, the ratio $H(LW)/a$ is bounded by its number of rows. Pass to a common subsequence of finite experiments $W^{(t)}$ with normalizers $a_t>0$ on which these ratios converge to $z_L$. Their differences give the desired point.
+
+\newpage
+\paragraph{Realizing the limits.}
+Fix $t$ and write $a=a_t$, $\delta=a/(10t)$. Use $k$ independent copies of $W^{(t)}$, with $B\ge1$ bounding all input norms. Put
+\[
+ b=\lceil k(a+2\delta)\rceil,\qquad
+ G_j=(kB)^{-1}\sum_{\ell=1}^k\theta_\ell W^{(t)}_{j,\ell},
+ \qquad 0\le\theta_\ell\le1 .
+\]
+Let $C\ge1$ bound every scalar observation on the product of unit balls. We can recover each observation word $M_L=(LW^{(t)}_\ell)_{\ell=1}^k$ from $LG$ with \emph{any} perturbation of sup norm at most $(1+2C)2^{-b}$ except on words of probability $o_t(1)$ as $k\to\infty$ at fixed $t$. Indeed, as in Section 5, each typical scalar word has at most $2^{k(a+\delta)}$ typical competitors. For independent uniform coefficients, conditioning on all but one gives probability $O_t(k2^{-b})$ of separation within twice the tolerance per competitor. Average over actual words and sum over scalar coordinates to fix one choice of coefficients. Constant coordinates require no decoding.
+
+Select $k=k_t$ large enough that $k_ta_t\ge t$, $b_t=b\ge t$ and the Fano cost $1+\PP(\text{bad word})k_t\log|\operatorname{supp}(LW^{(t)})|$ is at most $b_t/t$ for every $L$. Fix all types first. Use each type $t$ in turn for a finite nonempty run of independent blocks long enough that the cumulative bit length through that run is at least $t b_{t+1}$. Let $t(j)$ be the type of block $j$, $s_0=0$ and $s_j=\sum_{v\le j}b_{t(v)}$. Use fresh independent blocks to form
+\[
+             W'=\sum_{j\ge1}2^{-s_{j-1}}G^{[j]}.
+\]
+For $Q_J=\lfloor 2^{s_J}LW'\rfloor$ and corresponding words $M_j$, we have
+\[
+ \sum_{j\le J}\big[H(M_j)-b_{t(j)}/t(j)\big]
+ \le H(Q_J)\le\sum_{j\le J}H(M_j)+O_L(1).
+\]
+Indeed, given the true earlier words, subtract their weighted contributions from the bin corner and rescale by $2^{s_{j-1}}$. Writing $b=b_{t(j)}$, the grid error is at most $2^{-b}$ per coordinate and the later tail is at most $C2^{-b}\sum_{u\ge0}2^{-u}=2C2^{-b}$. Fano and the chain rule give the lower bound. Given all $J$ words, the tail is bounded in bin units. This gives the upper bound.
+
+Now $H(M_j)/b_{t(j)}\to z_L$ and the weighted mean error vanishes. For a block $j+1$ of type $t\ge2$, the preceding run ensures $s_j\ge(t-1)b_t$. Thus $s_{j+1}/s_j\to1$ and nesting gives $\dd LW'=z_L$ at all precisions. The users remain independent and division by two puts each in its unit ball. The converse follows from Section 6. \hfill$\square$
+
+\newpage
+\section{Exactly half a degree per user}
+For a scalar channel write $A_{ij}=a_{ij}$. Form a bipartite graph with receiver vertices $R_i$, transmitter vertices $C_j$ and an edge $R_i C_j$ precisely when $i\ne j$ and $a_{ij}\ne0$. Thus the graph records interference alone. Multiply rows and columns by nonzero real numbers so that every edge in a chosen spanning forest has gain one. This can be done outwards from a root in each component. Call the resulting coefficients $g_{ij}$. For each component $B$ let
+\[
+                F_B=\Q\big(g_{ij}:R_i C_j\text{ an edge in }B\big).
+\]
+
+\begin{theorem}\label{half}
+The region contains $(1/2,\ldots,1/2)$ if and only if all direct gains are nonzero and the following test holds for each user $i$.
+\[
+              R_i,C_i\in B\ \Longrightarrow\ g_{ii}\notin F_B.
+\]
+When the two vertices are in different components there is no further condition.
+\end{theorem}
+\noindent Scaling does not affect the region, since in Theorem~\ref{main} transmitter scaling is absorbed by the freely chosen inputs and receiver scaling preserves each entropy. The choice of forest therefore cannot change the test's answer.
+
+Here the half point means simultaneous achievability, with no sum optimality requirement. G\"ul et al.\ \cite[Theorem 1 and Section VIII]{Gul} state global scaled injectivity in their formulation as a sufficient condition for all matrices and a necessary one almost everywhere, with a separate necessity argument for non-fully-connected three-user channels.
+
+For a fully connected channel with $K\ge3$ the interference graph is connected. In this case the criterion is exactly the scaled injectivity test of G\"ul et al.\ \cite[Theorem 1]{Gul}, now with necessity for every matrix. Indeed their injectivity test for a given scaling says that the direct coefficient is outside the field of off-diagonal coefficients, since every integer polynomial is a difference of two polynomials with nonnegative integer coefficients. A collision gives a quotient with nonzero denominator \emph{value}, and clearing such a denominator gives a collision. If the test here fails, the forest normalization from any scaling uses only factors in that scaling's off-diagonal field (start a root at one). The normalized direct gain is unchanged because its two vertices lie in the same component. Hence every scaling fails their test. Conversely if the test here passes, our forest normalization provides the required scaling.
+
+For fully connected $K\ge3$ the half point is also equivalent to sum degrees of freedom $K/2$. In the finite formula the numerator for user $i$ is at most $H(W_i)$ and that for user $j\ne i$ with $g_{ji}\ne0$ is at most $D-H(W_i)$, since a sum of independent variables has at least the entropy of each summand. Thus $d_i+d_j\le1$ on any interfering pair even in a sparse channel. Here this holds for every pair. Equality of the total forces every pair to attain equality and hence all coordinates to be one half.
+\newpage
+\subsection*{Sufficiency}
+Assume the test passes. For each component $B$ consider the rational span $L_d$ of monomials of total degree at most $d$ in its normalized edge gains, including one. Its dimension $l_d$ grows at most polynomially, hence for any $\delta>0$ some $d$ satisfies $l_{d+1}\le(1+\delta)l_d$. Make this choice separately in each component. All multiplications by edge gains send $L_d$ into $L_{d+1}$.
+
+Choose nonzero scalars $\alpha_B$ linearly independent over the countable field generated by all normalized gains, including direct gains. For every transmitter in $B$ take an independent uniform input on
+\[
+             \alpha_B\left\{\sum_{a=1}^{l_d}m_a v_a:
+                      0\le m_a<\lfloor 2^{n/l_d}\rfloor,\ m_a\in\Z\right\},
+\]
+where the $v_a$ form a rational basis of $L_d$. Its entropy is $n+o(n)$ as $n\to\infty$ at fixed $\delta$. At any receiver in $B$ the interference lies in $\alpha_B L_{d+1}$. In a fixed rational basis of $L_{d+1}$, after removing the common factor $\alpha_B$, its coefficients have fixed common denominator and magnitude $O(2^{n/l_d})$. Its entropy is at most $(1+\delta)n+O(1)$.
+
+The desired term is determined by the total. Indeed if the desired transmitter is in another component, linear independence of the $\alpha$'s separates the two terms. Within the same component $g_{ii}F_B\cap F_B=\{0\}$ by hypothesis. Thus the entropy increment for every user is $n+o(n)$ and $D\le(2+\delta)n+o(n)$. Let $n\to\infty$ and then $\delta\downarrow0$ in Theorem~\ref{main}.
+
+\subsection*{Necessity}
+A zero direct gain gives zero rate. By Theorem~\ref{main} take finite experiments whose box corners are at least $1/2-o(1)$ in each coordinate. Write $h=D/2>0$, with all $o(h)$ errors relative to $h$ along the sequence, whether or not $h$ tends to infinity. Each input entropy is at least $h-o(h)$ since it bounds its user's increment. Each interference entropy is at most $h+o(h)$. Consequently every transmitter incident to an interference edge has entropy $h+o(h)$, and at each receiver the sum of any two interfering terms has entropy at most $h+o(h)$.
+
+\newpage
+For laws of entropy $h+o(h)$ write $X\sim Y$ when $H(X-Y)=h+o(h)$, using independent representatives even for the same law. This symmetric relation is preserved by common nonzero scaling. It is transitive by
+\[
+ H(X-Z)+H(Y)\le H(X-Y,Y-Z)\le H(X-Y)+H(Y-Z)
+\]
+for independent representatives, where the first inequality follows by retaining $X-Z$ and conditioning the remaining difference on $X,Z$. If $X\sim X$ then $X\sim -X$, because for independent copies $X_1,X_2,Z$,
+\[
+ H(X_1+X_2)\le H(X_1+X_2-Z)
+           \le H(X_1-Z)+H(X_2-Z)-H(Z).
+\]
+The last bound follows from data processing for $X_1$, $X_1-Z$, $X_1-Z+X_2$.
+
+Fix a component containing both $R_i$ and $C_i$. They are not adjacent, so the tree path has length at least three. Along any two tree edges meeting at a receiver, the two transmitter inputs satisfy $X\sim -Y$ by the interference estimate. This gives $X\sim X$ and $Y\sim Y$ by symmetry and transitivity, and hence $X\sim Y$. All transmitter inputs in this component are consequently related to a common reference input $X$ with $X\sim X$. Every non-tree edge of gain $g$ shares its receiver with a tree edge. Comparing the two interfering terms and using common scaling now gives $X\sim gX$.
+
+The set $\{0\}\cup\{a\ne0:X\sim aX\}$ is a field. The preceding rules give one, negatives, products and inverses. For addition, take nonzero members $a,b$ with $a+b\ne0$ and independent copies $X,Y,Z$ of the reference. Then
+\begin{align*}
+ H(X-(a+b)Y)+H(bZ)
+ &\le H(X-aY-bZ,bY-bZ)\\
+ &\le H(X-aY)+H(X-bZ)-H(X)+H(bY-bZ).
+\end{align*}
+The first line retains the difference of the observations and conditions on $X,Y$. The second uses subadditivity and the same data processing inequality as above. The right side is $2h+o(h)$, proving closure under addition.
+
+This field contains $F_B$. If $g_{ii}\in F_B$, the desired term and a single tree interferer therefore have sum entropy $h+o(h)$. Removing all other independent interference can only increase mutual information about the desired input. Even with that removal the increment is $o(h)$, contradicting the required $h-o(h)$. This proves Theorem~\ref{half}.
+\newpage
+\subsection*{Why the component matters}
+Consider the five-user matrix
+\[
+ A=\begin{pmatrix}
+ \sqrt2&1&0&0&0\\
+ 0&\sqrt3&\sqrt2&1&0\\
+ 1&1&\sqrt3&0&0\\
+ 0&0&1&\sqrt3&1\\
+ 0&0&1&1&\sqrt3
+ \end{pmatrix}.
+\]
+The directed network on users is strongly connected. The bipartite interference graph has two components. Choose a forest of unit edges. The first component contains columns 1 and 2 and rows 1 and 3, with field $\Q$. The second contains the remaining vertices, with field $\Q(\sqrt2)$. Theorem~\ref{half} gives one half for every user. This also maximizes the sum. Adding the pair bounds for the edges in positions $(1,2),(2,3),(3,1),(4,5),(5,4)$ gives $2\sum_i d_i\le5$.
+
+This can also be seen from the finite formula alone. Use independent uniform digits from $\{0,\ldots,N^2-1\}$ at users 1 and 2, and from $\{a+\sqrt2 b:0\le a,b<N,\ a,b\in\Z\}$ at the other users. Every input has entropy $2\log N$. The interference sets have size $O(N^2)$ by counting integer coordinates in the respective fields. The desired term separates in every row by the independence of $1,\sqrt2,\sqrt3,\sqrt6$ over $\Q$.
+
+No scaling passes the single global injectivity test of \cite{Gul}. Indeed, writing $b_{ij}$ for any scaled entries gives
+\[
+      \frac{b_{23}b_{54}}{b_{24}b_{53}}=\sqrt2,\qquad
+      b_{11}=\frac{b_{23}b_{54}}{b_{24}b_{53}}\frac{b_{12}b_{31}}{b_{32}}.
+\]
+The first direct gain therefore belongs to the global field of off-diagonal entries. This is consistent with the almost-everywhere qualification of \cite[Theorem 1]{Gul}.
+
+\paragraph{Provenance.} OpenAI Codex developed the arguments and wrote this preprint under Mack Grenfell's direction. The work has received AI checks. No human mathematical verification or peer review is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{WSV} Y. Wu, S. Shamai (Shitz) and S. Verd\'u, \href{https://doi.org/10.1109/TIT.2014.2366238}{Information dimension and the degrees of freedom of the interference channel}.
+\bibitem{vector} D. Stotz and H. B\"olcskei, \href{https://arxiv.org/abs/1210.2259}{Degrees of freedom in vector interference channels}.
+\bibitem{SB} D. Stotz and H. B\"olcskei, \href{https://www.mins.ee.ethz.ch/pubs/files/dofcomb_transit.pdf}{Characterizing degrees of freedom through additive combinatorics}.
+\bibitem{Gul} R. G\"ul, D. Stotz, S. A. Jafar, H. B\"olcskei and S. Shamai (Shitz), \href{https://arxiv.org/abs/2006.02310}{Canonical conditions for $K/2$ degrees of freedom}.
+\end{thebibliography}
+\end{document}
