@@ -1,0 +1,127 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking supplement/Channel.lean
+'Channel.Law.H_tuple_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.compress_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Encoding.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Encoding.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Law.Independent.local_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Table.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Table.split_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.algebraic_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Table.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Table.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.algebraic_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Table.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Table.at_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.bin_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.algebraic_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Law.Independent.pack_users' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Table.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Audience.lean
+Checking supplement/Progression.lean
+'Channel.slow_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Pairing.lean
+'Channel.perfect_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Tables.lean
+'Channel.real_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/SmallBox.lean
+'Channel.Table.small_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Encoding.lean
+'Channel.Table.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.real_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.real_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Quotients.lean
+'Channel.Law.H_kraft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Law.H_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Reduction.lean
+'Channel.Law.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Law.Independent.pack_remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.power_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Mixture.lean
+'Channel.decoder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Block.grid_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.finite_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.operational_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.compact_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Book.lean
+Checking extension/CodingAverage.lean
+'Channel.Coding.iid_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.iid_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/CodingThreshold.lean
+'Channel.Coding.threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Likelihood.lean
+'Channel.Coding.ratio_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.mean_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Shelves.lean
+'Channel.Coding.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.on_sent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.unrelated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Ensemble.lean
+'Channel.Coding.ensemble_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.book_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Fano.lean
+'Channel.Law.fano_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.discrete_fano' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/RegionLimit.lean
+'Channel.closed_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.zero_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.operational_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.hausdorff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Typical.lean
+'Channel.Law.typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/WordGain.lean
+'Channel.Source.wordGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Spacing.lean
+'Channel.Source.spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Reception.lean
+Checking extension/GaussianKernel.lean
+'Channel.packTime_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.chance_readWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.chance_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/HardBlock.lean
+'Channel.hardBlock_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.hardBlock_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.hardBlock_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Transmit.lean
+'Channel.Source.token_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Source.reliable_decisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Finish.lean
+'Channel.finite_to_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.sparse_from_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.limit_from_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/FiniteCoding.lean
+'Channel.Coding.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.avg_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.avg_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.avg_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.avg_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.avg_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.avg_lt_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.iid_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.iid_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.mass_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.input_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.ratio_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.ratio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.mean_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.sent_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.avg_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.trivial_message' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.cost_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.Coding.cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.finite_coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/OperationalLimit.lean
+'Channel.compact_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.finite_decoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.both_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.degrees_of_freedom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/RandomSeeds.lean
+'Channel.select_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Channel.seeded_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exporting Channel.degrees_of_freedom Channel.both_directions Channel.compact_normalized Channel.seeded_limit
+Lean default kernel accepts the solution
