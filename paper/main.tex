@@ -34,7 +34,7 @@
 \color{coal}\thispagestyle{first}
 \noindent{\fontsize{23}{27}\selectfont\bfseries Degrees of freedom for every constant\\[3pt] real Gaussian interference channel\par}
 \vspace{10pt}
-\noindent Mack Grenfell\hfill{\small 31 December 2026}\par
+\noindent Mack Grenfell\hfill{\small v1.0.1 \enspace 1 January 2027}\par
 \vspace{15pt}
 \noindent How much can independent transmitters send when each receiver hears a fixed linear mixture of the signals? We give a single-letter formula for the high-power degrees-of-freedom region, for every real matrix of channel coefficients. It uses only Shannon entropies of finite random variables. The main step is a uniform conversion of measurements at finite precision into exact linear forms. It works simultaneously for a prescribed finite list of forms, preserving independence between transmitters. Each point is realized in information dimension by one fixed bounded input law.
 
@@ -64,7 +64,7 @@ Include the origin even if all channel matrices vanish.
 
 \newpage
 \section{The role of the coefficients}
-Wu, Shamai and Verd\'u \cite[Theorems 4 and 9]{WSV} gave information-dimension formulas for scalar sum degrees of freedom and for the supporting inequalities of the scalar region under their respective hypotheses. Stotz and B\"olcskei proved a vector sum formula almost everywhere and for rational matrices \cite[Theorems 3 and 4]{vector}, and gave a scalar Shannon entropy formula \cite{SB}. Their lower bound applies to every scalar channel matrix $A\ne0$. Their converse in \cite[Theorem 3]{SB} applies almost everywhere and also when the off-diagonal entries are algebraic. We prove the converse directly from arbitrary block codes. This also answers the question about the two lower bounds in \cite[Remark 6]{SB}. Section~\ref{selfsimilar} gives the information-dimension version as well.
+Wu, Shamai and Verd\'u \cite[Theorems 4 and 9]{WSV} gave information-dimension formulas for scalar sum degrees of freedom and for the supporting inequalities of the scalar region under their respective hypotheses. Stotz and B\"olcskei proved a vector sum formula almost everywhere and for rational matrices \cite[Theorems 3 and 4]{vector}, and gave a scalar Shannon entropy formula \cite{SB}. In \cite[Theorem~3, (57) and footnote~9]{SB} the discrete inputs have finite support, as here. Their lower bound holds for every scalar matrix $A\ne0$, with equality almost everywhere and whenever the off-diagonal entries are algebraic. We prove the converse directly from arbitrary block codes. This also answers the question about the two lower bounds in \cite[Remark 6]{SB}. Section~\ref{selfsimilar} gives the information-dimension version as well.
 
 The obstacle is already present for a single observation $x+\alpha y$. Rounding $x$ and $y$ to integers changes this observation by a bounded amount. But if $\alpha$ is irrational, its exact value on integer pairs reveals both integers. The entropy of the rounded observation may be much smaller. The following lemma uses a different encoding.
 
@@ -72,11 +72,13 @@ The obstacle is already present for a single observation $x+\alpha y$. Rounding 
 Fix finitely many real linear forms $L$ on $\R^p$. For any $\eps>0$, for every sufficiently large integer $n$ there is one finite-valued Borel function $f_n:[0,2^n]\to\R$. Write $f_n(x)$ coordinatewise for a vector. Uniformly for each of the prescribed forms,
 \begin{enumerate}
 \item on any set where $\lfloor L(x)\rfloor$ is fixed, $L(f_n(x))$ has at most $2^{\eps n}$ possible values,
-\item on any set where $L(f_n(x))$ is fixed, $\lfloor L(x)\rfloor$ has at most $C_\eps$ possible values, independently of $n$.
+\item if $L(f_n(x))=L(f_n(x'))$, then
+$|\lfloor L(x)\rfloor-\lfloor L(x')\rfloor|<C_\eps$
+for a positive integer $C_\eps$ independent of $n$.
 \end{enumerate}
 \end{lemma}
 
-\noindent In particular for any random vector on this cube,
+\noindent Thus each exact output confines the bin to at most $C_\eps$ consecutive integers. For any random vector on this cube,
 \[
        \big|H(L(f_n(X)))-H(\lfloor L(X)\rfloor)\big|
                         \le \eps n+\log C_\eps .
@@ -115,7 +117,7 @@ The congruence means the distance to a multiple of $M$ after subtraction is boun
 
 \newpage
 \paragraph{Counting inside a bin.}
-For fixed $\lfloor w\rfloor$ and $\theta$, each interior coordinate has boundedly many possible integer values by (2), including a bounded number of wraps because its absolute value is $O(M)$. Each boundary coordinate has $O(M)$ choices. Thus $L(C_\theta(x))$ takes at most $2^b$ values in the bin, with
+Let $A$ bound the sums of absolute coefficients in (2) and $V=\max_{i,k}|qe_i z^k|$ over the interior. For fixed $\lfloor w\rfloor$ and $\theta$, each interior coordinate is within $A+V$ of $\theta qe_i z^k\lfloor w\rfloor+M\Z$ and has magnitude at most $AM$. Only boundedly many intervals meet this range, each containing $O(1)$ integers. Each boundary coordinate has $O(M)$ choices. Thus $L(C_\theta(x))$ takes at most $2^b$ values in the bin, with
 \[
                       b=(R_+-R_-)\log M+O(1). \tag{3}
 \]
@@ -126,12 +128,17 @@ If two coded outputs coincide for the same form, all coordinates above agree. Pu
      \operatorname{dist}_\infty\big(\theta a v, M\Z^{R_-}\big)\le C_0,
         \qquad v=(qe_i z^k)_{i,k\ \mathrm{interior}} . \tag{4}
 \]
-Choose $C_0\ge1$ common to all forms. This constant includes the error from replacing $w-w'$ by $a$. This necessary event depends only on $a$ and $\theta$. The entries of $v$ are rationally independent. For fixed $M>2C_0$ the probability of (4) tends as $|a|\to\infty$ to $(2C_0/M)^{R_-}$. Indeed the continuous line flow of direction $v$ on the torus of side $M$ is equidistributed. Integrating any nonconstant Fourier character gives a vanishing average since its frequency along the line is nonzero. Approximation of the indicator of the box, whose boundary has measure zero, gives the assertion.
+Take $C_0=\max(1,2A+V)$ for the two roundings and the replacement of $w-w'$ by $a$. The event depends only on $a$ and $\theta$. The entries of $v$ are rationally independent. For fixed $M>2C_0$ the probability of (4) tends as $|a|\to\infty$ to $(2C_0/M)^{R_-}$. Indeed for $0\ne t\in\Z^{R_-}$,
+\[
+ \left|\int_0^1 e^{2\pi i\theta a\,t\cdot v/M}\,d\theta\right|
+ \le \frac{M}{\pi |a|\,|t\cdot v|}\longrightarrow0 .
+\]
+Thus the laws modulo $M$ tend weakly to uniform measure. The box in (4) has boundary of measure zero.
 
-For fixed $m$ and $M>2C_0$, choose $L_0(m,M)$ so that for all $|a|\ge L_0$ the probability is at most $2(2C_0/M)^{R_-}=2^{-b'}$, where $b'=R_-\log(M/(2C_0))-1$. Choose $m$ large and then $M$ large so $b'>0$ and $2b/b'<\eps$. This works since $(R_+-R_-)/R_-\to0$. Take $s=\lceil 2n/b'\rceil$ independent dilations. For any fixed integer difference beyond the cutoff the chance that all necessary events hold is at most $2^{-2n}$. Only $O(2^n)$ integer differences are possible. The union bound gives a choice ruling out every such coincidence, with no discretization of the input required.
+For fixed $m$ and $M>2C_0$, choose a positive integer $L_0=L_0(m,M)$ so that for all $|a|\ge L_0$ the probability is at most $2(2C_0/M)^{R_-}=2^{-b'}$, where $b'=R_-\log(M/(2C_0))-1$. Choose $m$ large and then $M$ large so $b'>0$ and $2b/b'<\eps$. This works since $(R_+-R_-)/R_-\to0$. Take $s=\lceil 2n/b'\rceil$ independent dilations. For any fixed integer difference beyond the cutoff the chance that all necessary events hold is at most $2^{-2n}$. Only $O(2^n)$ integer differences are possible. The union bound gives a choice ruling out every such coincidence, with no discretization of the input required.
 
 \paragraph{Returning to one real symbol.}
-Take $f_n(u)=\sum_{\nu=1}^s\beta_\nu C_{\theta_\nu}(u)$ with the same $\beta_\nu$ for every input coordinate. Each coded tuple has finite range. Avoiding finitely many proper hyperplanes ensures that distinct output tuples remain distinct for every listed form. Each exact output then admits at most $2L_0+1$ bins, and each bin admits at most $2^{sb}\le2^{\eps n}$ exact outputs for large $n$. This proves Lemma~\ref{encode}.
+Take $f_n(u)=\sum_{\nu=1}^s\beta_\nu C_{\theta_\nu}(u)$ with the same $\beta_\nu$ for every input coordinate. Each coded tuple has finite range. Avoiding finitely many proper hyperplanes ensures that distinct output tuples remain distinct for every listed form. Equal outputs thus force $|a|<L_0$, giving the second assertion with $C_\eps=L_0$. Each bin admits at most $2^{sb}$ exact outputs, with $sb\le (2b/b')n+b\le\eps n$ for large $n$. This proves Lemma~\ref{encode}.
 
 The order of the choices matters. The cutoff $L_0$ could be enormous for a given real matrix. Only its independence of $n$ is used. In particular no rate of Diophantine approximation is assumed.
 \newpage
@@ -148,10 +155,17 @@ For a random vector $S$ of finite second moment in $\R^d$ and an independent sta
 \[
                 h(S+Z)=H(\lfloor S\rfloor)+O(d). \tag{5}
 \]
-Conditionally on $\lfloor S\rfloor$, the remaining differential entropy is between $h(Z)$ and $O(d)$ by independence and bounded fractional parts. Given the noisy observation, the entropy of the integer vector is $O(d)$ because $\lfloor S\rfloor-\lfloor S+Z\rfloor$ has bounded second moments per coordinate. Here and below one can bound integer entropy by adding an independent uniform fraction and using the Gaussian entropy bound.
+Indeed, with $J=\lfloor S\rfloor$ the chain rule gives
+\[
+ h(S+Z)-H(J)=h(S+Z\mid J)-H(J\mid S+Z).
+\]
+The first term lies between $h(Z)$ and $O(d)$ by independence and bounded fractional parts. The second is at most $H(J-\lfloor S+Z\rfloor)$, where each integer error is bounded in magnitude by $1+|Z_l|$ in coordinate $l$. Here and below, adding independent uniform fractions and applying the Gaussian entropy bound gives entropy $O(d)$ for an integer vector of second moment $O(d)$.
 
 \paragraph{Reducing the input range.}
-For every input scalar write $X=2^n Q+R$ with $Q$ integer and $0\le R<2^n$. The entire vector of quotients has entropy $O(N)$, uniformly in the code and power, by $\E\|Q_{\rm all}\|^2=O(N)$ and the integer entropy bound. Given these quotients, knowing the floor of a noiseless linear observation on the remainders determines its original floor up to two choices, and conversely. Thus replacing all inputs by remainders changes each joint floored entropy by $O(N)$.
+For every input scalar write $X=2^n Q+R$ with $Q$ integer and $0\le R<2^n$. The entire vector of quotients has entropy $O(N)$, uniformly in the code and power, since
+\[
+ \E\|Q_{\rm all}\|^2\le 2^{1-2n}\E\|X_{\rm all}\|^2+2N\sum_j s_j=O(N).
+\] Given these quotients, knowing the floor of a noiseless linear observation on the remainders determines its original floor up to two choices, and conversely. Thus replacing all inputs by remainders changes each joint floored entropy by $O(N)$.
 
 Apply Lemma~\ref{encode} to the list of all scalar rows of total and interfering signals, at each use of the channel. Let $\widetilde U_i^N,\widetilde V_i^N$ denote their exact outputs on the encoded remainders. The two conditional cardinality bounds give
 \[
@@ -202,18 +216,18 @@ over independent bounded real vector inputs for which the indicated dimensions e
 \begin{proof}
 For bounded inputs, scale all inputs by a common fixed constant to ensure unit power and then by $2^n$. Equation (5) and the preceding random coding argument attain the displayed rates in the limit. Fixed nonzero scaling leaves information dimension unchanged since the two grids have bounded overlap. The formula also permits unbounded independent inputs with $H(\lfloor W_j\rfloor)<\infty$. Dropping the integer parts changes every quantized output entropy by at most $\sum_j H(\lfloor W_j\rfloor)+O(1)$ uniformly in the precision, by conditioning on those parts as in Section 4. This gives the scalar equality conjectured in \cite[Section III-A]{WSV}, including its input convention.
 
-Conversely fix the finite $W_j$ and take $b=\lceil k(D+2\delta)\rceil$. Form bounded random digits $B_j=(kB)^{-1}\sum_{l\le k}\theta_l W_{j,l}$ as before. With independent copies across digit positions let
+Constant inputs give the origin. For finite $W_j$ with $D>0$ take $b=\lceil k(D+2\delta)\rceil$. Form bounded random digits $B_j=(kB)^{-1}\sum_{l\le k}\theta_l W_{j,l}$ as before. With independent copies across digit positions let
 \[
            W'_j=\sum_{m\ge1}2^{-b(m-1)}B_{j,m}.
 \]
-The corresponding outputs $U'_i,V'_i$ are bounded series with the same contraction. For any such series $S$, put $h_m=H(\lfloor2^{mb}S\rfloor)$. Then $h_{m+l}\ge h_m+h_l-O(1)$. Write $Q_j=\lfloor2^{jb}S\rfloor$ and let $T_m$ be the first $m$ digits. Nesting gives
+The corresponding outputs $U'_i,V'_i$ are bounded series with the same contraction. For any such series $S$, put $h_m=H(\lfloor2^{mb}S\rfloor)$. Write $Q_j=\lfloor2^{jb}S\rfloor$ and let $T_m$ be the tuple of the first $m$ digits of $S$. Nesting gives
 \[
  \begin{aligned}
  h_{m+l}-h_m&\ge H(Q_{m+l}\mid Q_m,T_m)\\
  &=H(Q_{m+l}\mid T_m)-H(Q_m\mid T_m)\ge h_l-O(1).
  \end{aligned}
 \]
-Given $T_m$, the coarse bin has bounded range and the fine grid observes an independent copy at precision $lb$ up to translation, costing at most one bit per coordinate. Superadditivity after a constant adjustment gives convergence of $h_m/(mb)$, and grid nesting gives the intervening precisions. Also $h_m$ is at most $m$ times the digit entropy plus a bounded constant.
+Given $T_m$, the coarse bin has bounded range and the fine grid observes an independent copy at precision $lb$ up to translation, costing at most one bit per coordinate. The error bound $C$ may depend on the fixed digit law and $b$, but is uniform in $m,l$. Thus $h_m-C$ is superadditive, so $h_m/(mb)$ converges. Nesting gives the same limit at intermediate precisions. Also $h_m$ is at most $m$ times the digit entropy plus a bounded constant.
 
 \newpage
 In particular $\dd V'_i\le kH(V_i)/b$. For $U'_i$ we can choose the coefficients so that
@@ -229,7 +243,6 @@ Fano applied successively with the true preceding words revealed bounds the cond
 If two families of real coefficients are related by a field isomorphism of their generated fields taking corresponding entries to one another, they have identical regions. To see this, take any finite input experiment and span its finitely many scalar values over the coefficient field. Write the values in a basis and transport the coefficients by the isomorphism. Realize the new basis by the same number of real scalars linearly independent over the new countable field. This preserves exactly the equality pattern of every observed sum, hence every entropy in Theorem~\ref{main}. Apply the inverse isomorphism for the converse. Thus the polynomial relations over the rationals among the channel entries determine the region, even for different real embeddings.
 
 
-\newpage
 \section{Exact attainment with a fixed input law}
 
 \begin{theorem}\label{exact}
@@ -248,7 +261,6 @@ Approximate these weights by rationals with denominator $q$. Take $q$ independen
 \paragraph{Passing to a sequence.}
 Approximate any point of $\mathcal D$ this way, handling the origin by constant inputs. For each vector map $L$ giving a total or an interference observation, the ratio $H(LW)/a$ is bounded by its number of rows. Pass to a common subsequence of finite experiments $W^{(t)}$ with normalizers $a_t>0$ on which these ratios converge to $z_L$. Their differences give the desired point.
 
-\newpage
 \paragraph{Realizing the limits.}
 Fix $t$ and write $a=a_t$, $\delta=a/(10t)$. Use $k$ independent copies of $W^{(t)}$, with $B\ge1$ bounding all input norms. Put
 \[
@@ -258,7 +270,7 @@ Fix $t$ and write $a=a_t$, $\delta=a/(10t)$. Use $k$ independent copies of $W^{(
 \]
 Let $C\ge1$ bound every scalar observation on the product of unit balls. We can recover each observation word $M_L=(LW^{(t)}_\ell)_{\ell=1}^k$ from $LG$ with \emph{any} perturbation of sup norm at most $(1+2C)2^{-b}$ except on words of probability $o_t(1)$ as $k\to\infty$ at fixed $t$. Indeed, as in Section 5, each typical scalar word has at most $2^{k(a+\delta)}$ typical competitors. For independent uniform coefficients, conditioning on all but one gives probability $O_t(k2^{-b})$ of separation within twice the tolerance per competitor. Average over actual words and sum over scalar coordinates to fix one choice of coefficients. Constant coordinates require no decoding.
 
-Select $k=k_t$ large enough that $k_ta_t\ge t$, $b_t=b\ge t$ and the Fano cost $1+\PP(\text{bad word})k_t\log|\operatorname{supp}(LW^{(t)})|$ is at most $b_t/t$ for every $L$. Fix all types first. Use each type $t$ in turn for a finite nonempty run of independent blocks long enough that the cumulative bit length through that run is at least $t b_{t+1}$. Let $t(j)$ be the type of block $j$, $s_0=0$ and $s_j=\sum_{v\le j}b_{t(v)}$. Use fresh independent blocks to form
+Select $k=k_t$ large enough that $k_ta_t\ge t$, $b_t=b\ge t$ and the Fano cost $1+\PP(\text{bad word})k_t\log|\operatorname{supp}(LW^{(t)})|$ is at most $b_t/t$ for every $L$. Fix all block laws and lengths $b_t$ before choosing run lengths. Use each type $t$ in turn for a finite nonempty run of independent blocks long enough that the cumulative bit length through that run is at least $t b_{t+1}$. Let $t(j)$ be the type of block $j$, $s_0=0$ and $s_j=\sum_{v\le j}b_{t(v)}$. Use fresh independent blocks to form
 \[
              W'=\sum_{j\ge1}2^{-s_{j-1}}G^{[j]}.
 \]
